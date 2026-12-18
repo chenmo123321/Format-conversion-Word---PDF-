@@ -50,19 +50,22 @@
 
 到 [Releases](https://github.com/chenmo123321/Format-conversion-Word---PDF-/releases/latest) 下载：
 
-| 资产 | 说明 |
-| --- | --- |
-| `批量格式转换器.exe` | 图形界面版（窗口程序，双击即用，约 148 MB） |
-| `批量格式转换器-命令行.exe` | 命令行版（控制台程序，支持全部 CLI 参数，约 148 MB） |
-| `启动.bat` | 放到 exe 同目录后双击：自动以同目录 `runtime-temp` 作为临时目录再启动 GUI，规避 `%TEMP%` 不可写的环境 |
-| `批量格式转换器-源码-v1.0.0.zip` | 源码快照（不含 exe） |
+| Release 资产（下载文件名） | 对应仓库/打包产物名 | 说明 |
+| --- | --- | --- |
+| `BatchConverter-v1.0.0-GUI.exe` | `批量格式转换器.exe` | 图形界面版（窗口程序，双击即用，约 148 MB） |
+| `BatchConverter-v1.0.0-CLI.exe` | `批量格式转换器-命令行.exe` | 命令行版（控制台程序，支持全部 CLI 参数，约 148 MB） |
+| `start-gui.bat` | `启动.bat` | 放到 GUI exe 同目录后双击：自动以同目录 `runtime-temp` 作为临时目录再启动 GUI，规避 `%TEMP%` 不可写的环境；脚本同时识别 `批量格式转换器.exe` 与 `BatchConverter-v1.0.0-GUI.exe` |
+| `install-deps.bat` | `安装依赖.bat` | 源码方式运行前安装 Python 依赖（exe 用户不需要） |
+| `BatchConverter-v1.0.0-source.zip` | `批量格式转换器-源码-v1.0.0.zip` | 源码快照（不含 exe） |
+
+> **关于文件名**：GitHub 会把 Release 资产文件名里的中文替换掉（只保留 ASCII），所以下载到的 exe/bat/zip 是英文名；功能与仓库里打包出的中文名文件完全一致，可自行改名（`start-gui.bat` 对 `批量格式转换器.exe` 与 `BatchConverter-v1.0.0-GUI.exe` 都识别）。
 
 exe 已内嵌 Python 运行时与全部第三方依赖，**不需要安装 Python**；但 Word / Excel / PowerPoint 的转换仍需要本机安装并激活 **Microsoft Office**（只转图片与合并合集不需要 Office）。
 
 > **注意**
 > - exe 是 PyInstaller 单文件程序（约 148 MB），每次启动先解压到临时目录，实测冷启动约 3–6 秒（约 5 秒），之后才开始转换。
 > - 个别杀毒软件可能对单文件 exe 误报，可加入信任，或改用“方式二：源码运行”。
-> - 若本机 `%TEMP%` 不可写（沙箱、受控账户等），直接双击 exe 可能报 `[PYI-xxxx:ERROR] Could not create temporary directory!` 并立即退出。请使用 `启动.bat`（自动准备同目录 `runtime-temp`），或手动把环境变量 `TEMP`/`TMP` 指到可写目录。
+> - 若本机 `%TEMP%` 不可写（沙箱、受控账户等），直接双击 exe 可能报 `[PYI-xxxx:ERROR] Could not create temporary directory!` 并立即退出。请把 Release 里的 `start-gui.bat`（即仓库里的 `启动.bat`）与 GUI exe 放同一目录后双击它（自动准备同目录 `runtime-temp`），或手动把环境变量 `TEMP`/`TMP` 指到可写目录。
 
 ### 方式二：源码运行
 
@@ -84,8 +87,8 @@ python app.py --help           # 命令行帮助（带参数即 CLI）
 # 源码方式
 python -m converter.cli "D:\资料" -o "D:\输出" --merge
 
-# 命令行 exe（下载后）
-.\批量格式转换器-命令行.exe "D:\资料" -o "D:\输出" --merge
+# 命令行 exe（从 Release 下载后；CLI 资产名为 BatchConverter-v1.0.0-CLI.exe）
+.\BatchConverter-v1.0.0-CLI.exe "D:\资料" -o "D:\输出" --merge
 ```
 
 ## 图形界面（GUI）
@@ -158,6 +161,8 @@ python app.py [输入 ...] [选项]                    # 源码方式（带参�
 
 ### 示例
 
+> 示例以源码构建产物名 `批量格式转换器-命令行.exe` 书写；从 Release 下载的 CLI 文件名为 `BatchConverter-v1.0.0-CLI.exe`，按实际文件名替换即可（下同）。
+
 ```powershell
 # 1) 整个文件夹转成单份 PDF：默认输出到 各源文件目录\PDF，并合并合集、生成报告
 .\批量格式转换器-命令行.exe "D:\资料\课程讲义" --merge --merge-name "00-课程讲义合集"
@@ -167,14 +172,14 @@ python app.py [输入 ...] [选项]                    # 源码方式（带参�
 
 # 3) 按指定顺序转换并合并（合并顺序 = 你传入的顺序）
 .\批量格式转换器-命令行.exe "D:\资料\A卷-参考答案.docx" "D:\资料\A卷-空白卷.docx" `
-  "D:资料B卷-参考答案.docx" "D:资料B卷-空白卷.docx" -o "D:输出" --merge
+  "D:\资料\B卷-参考答案.docx" "D:\资料\B卷-空白卷.docx" -o "D:\输出" --merge
 
 # 4) 用 -i 追加输入、只转 docx 与 png、不合并、不写报告
-.批量格式转换器-命令行.exe -i "D:a.docx" -i "D:.png" -i "D:c.xlsx" --formats docx,png --no-merge --no-report
+.\批量格式转换器-命令行.exe -i "D:\a.docx" -i "D:\b.png" -i "D:\c.xlsx" --formats docx,png --no-merge --no-report
 
 # 5) 查看引擎 / 保留源标题书签
 .批量格式转换器-命令行.exe --engines
-.批量格式转换器-命令行.exe "D:资料B卷-空白卷.docx" -o "D:输出B" --keep-bookmarks
+.\批量格式转换器-命令行.exe "D:\资料\B卷-空白卷.docx" -o "D:\输出\B" --keep-bookmarks
 ```
 
 ### 退出码
@@ -204,14 +209,14 @@ python app.py [输入 ...] [选项]                    # 源码方式（带参�
 - 空文件（0 字节）→ `文件为空（0 字节），无法转换。`
 - `.docx/.docm/.dotx` 必须是 ZIP 且含 `word/document.xml`；`.xlsx/.xlsm` 需含 `xl/workbook.xml`；`.pptx/.pptm` 需含 `ppt/presentation.xml`；
 - `.doc/.xls/.ppt` 允许 OLE 复合文档（`D0CF11E0…`），也兼容“实为 docx/xlsx/pptx 但扩展名是旧格式”的文件；
-- `.rtf` 需以 `{tf` 开头；
+- `.rtf` 需以 `{\rtf` 开头；
 - 不符合时报：`无法转换：文件不是有效的 Word 文档（可能已损坏、被加密，或扩展名与实际格式不符）。`（Excel/PowerPoint 同理）。
 
 > 预检抓不住“结构合法但打开密码加密”的文档——这类会在 COM 打开阶段失败并报错（可能弹密码框），请先用 Office 解除密码保护再转换。Word 的“只读推荐/限制编辑”一般不影响导出。
 
 ## 输出、重名、跳过与覆盖
 
-- **输出位置**：未指定输出目录时，每个源文件输出到 `源文件所在目录PDF源文件名.pdf`；指定输出目录（GUI 勾选 / CLI `-o`）时全部输出到该目录（自动创建）。合集与单份输出同目录。
+- **输出位置**：未指定输出目录时，每个源文件输出到 `源文件所在目录\PDF\源文件名.pdf`；指定输出目录（GUI 勾选 / CLI `-o`）时全部输出到该目录（自动创建）。合集与单份输出同目录。
 - **文件名**：`源文件 stem + .pdf`（保留中文、空格、全角括号等原始字符）。
 - **原子写入**：单份先写 `_~tmp_*.pdf`、合集先写 `_~merge_tmp_*.pdf` 再替换；失败/取消时清理临时文件，不会留下半个 PDF。
 - **同批重名**：输出依次为 `名称.pdf`、`名称_2.pdf`、`名称_3.pdf`…（按输入顺序）。
@@ -238,14 +243,15 @@ python app.py [输入 ...] [选项]                    # 源码方式（带参�
 
 ```powershell
 python -m pip install -r requirements-dev.txt
-python build_exe.py                  # 打包两个 exe + 部署到 releasepython build_exe.py --skip-build     # 只部署已有 dist 产物（不重新打包）
-python build_exe.py --deploy D:out  # 部署到指定目录
+python build_exe.py                  # 打包两个 exe + 部署到 release\
+python build_exe.py --skip-build     # 只部署已有 dist 产物（不重新打包）
+python build_exe.py --deploy D:\out  # 部署到指定目录
 ```
 
 - 打包使用 PyInstaller 单文件模式（`--onefile`），GUI 版 `--windowed`、命令行版 `--console`，内嵌 `assets`（图标/logo）、Tk/Tcl、Pillow、PyMuPDF、pywin32 等。
-- 脚本会在项目根目录生成 `dist`（两个 exe）和 `release`（两个 exe + README + LICENSE + 启动/安装脚本 + requirements + 源码 zip；`release` 已 `.gitignore`）。
+- 脚本会在项目根目录生成 `dist\`（两个 exe）和 `release\`（两个 exe + README + LICENSE + 启动/安装脚本 + requirements + 源码 zip；`release\` 已 `.gitignore`）。
 - 产物约 148 MB/个属正常（内嵌 Python 运行时与依赖）；冷启动约 3–6 秒。
-- 若在受限环境构建/运行：打包需能写 `build`、`dist` 与临时目录；运行时 `%TEMP%` 不可写请用 `启动.bat`（会自动使用 `runtime-temp`）。
+- 若在受限环境构建/运行：打包需能写 `build\`、`dist\` 与临时目录；运行时 `%TEMP%` 不可写请用 `启动.bat`（会自动使用 `runtime-temp`；从 Release 下载时对应 `start-gui.bat`）。
 
 ## 测试
 
@@ -265,11 +271,12 @@ python tests/test_samples.py
 Format-conversion-Word---PDF-/
 ├─ app.py                 # 统一入口：无参数→GUI；带参数→CLI；--gui / --smoke-* 强制 GUI
 ├─ cli_entry.py           # 命令行版 exe 的入口
-├─ build_exe.py           # PyInstaller 打包 + 部署到 release├─ make_icon.py           # 生成 assets 图标（icon.ico / logo_*.png）
+├─ build_exe.py           # PyInstaller 打包 + 部署到 release\
+├─ make_icon.py           # 生成 assets 图标（icon.ico / logo_*.png）
 ├─ requirements.txt       # 运行依赖（源码运行需要）
 ├─ requirements-dev.txt   # 测试与打包依赖
-├─ 启动.bat               # 同目录有 exe 则启动 exe（自备 runtime-temp 临时目录），否则用源码方式启动
-├─ 安装依赖.bat           # pip 安装 requirements.txt（源码方式）
+├─ 启动.bat               # 同目录有 exe 则启动 exe（自备 runtime-temp 临时目录），否则用源码方式启动；Release 资产名为 start-gui.bat
+├─ 安装依赖.bat           # pip 安装 requirements.txt（源码方式）；Release 资产名为 install-deps.bat
 ├─ LICENSE                # MIT
 ├─ assets/                # icon.ico、logo_64/128/256.png
 ├─ docs/images/           # README 截图
@@ -289,7 +296,7 @@ Format-conversion-Word---PDF-/
 
 - **操作系统**：Windows 10 / 11（x64）。依赖 COM（`pywin32`）、注册表（`winreg`）、`os.startfile`，不支持 macOS / Linux。
 - **Microsoft Office**：Word / Excel / PowerPoint 需分别安装并激活。缺哪个，对应类别格式就转换失败并给出“未检测到 Microsoft X…”提示；图片与合并不依赖 Office。
-- **LibreOffice（可选回退）**：程序会检测 `soffice`（PATH、`Program FilesLibreOfficeprogram` 等），检测到后对 Office 格式可在 MS Office 不可用时尝试 `soffice --headless --convert-to pdf` 回退。**本机未安装 LibreOffice，回退路径未实测**；有 Office 时优先用 MS Office。
+- **LibreOffice（可选回退）**：程序会检测 `soffice`（PATH、`Program Files\LibreOffice\program` 等），检测到后对 Office 格式可在 MS Office 不可用时尝试 `soffice --headless --convert-to pdf` 回退。**本机未安装 LibreOffice，回退路径未实测**；有 Office 时优先用 MS Office。
 - **源码运行**：Python 3.10+（开发/实测 3.11.9）；`pip install -r requirements.txt` 安装 `pywin32>=306`、`Pillow>=10.0`、`PyMuPDF>=1.24`（实测 pywin32 312、Pillow 12.3.0、PyMuPDF 2.2）。
 - **exe 运行**：不需要 Python 与上述包。
 - 不需要联网；不上传任何文件；所有处理在本机完成。
@@ -306,13 +313,13 @@ Format-conversion-Word---PDF-/
 - 取消在当前文件转换完成后生效；转换按文件串行执行（依赖 Office COM），大文件批次耗时较长。
 - 不递归处理文件夹时只看当前层；同名源文件输出自动加 `_2`/`_3`。
 - exe 体积较大（约 148 MB/个）且冷启动 3–6 秒；部分杀毒软件可能误报。
-- 受限环境（`%TEMP%` 不可写）直接运行 exe 会失败，需用 `启动.bat` 或手动设置 `TEMP/TMP`。
+- 受限环境（`%TEMP%` 不可写）直接运行 exe 会失败，需用 `启动.bat`（Release 中的 `start-gui.bat`）或手动设置 `TEMP/TMP`。
 - 不提供自动更新、不联网查重、不保留转换历史，仅生成每次的报告文件。
 
 ## 排障（FAQ）
 
 **Q：双击 exe 报 `[PYI-xxxx:ERROR] Could not create temporary directory!` 并退出？**
-A：`%TEMP%` 不可写（沙箱/受控账户）。把 Release 里的 `启动.bat` 放到 exe 同目录后双击（自动用同目录 `runtime-temp` 作为临时目录），或手动把 `TEMP`/`TMP` 设到可写目录；仍不行则改用源码方式运行。
+A：`%TEMP%` 不可写（沙箱/受控账户）。把 Release 里的 `start-gui.bat` 与 GUI exe 放到同一目录后双击它（自动用同目录 `runtime-temp` 作为临时目录；脚本识别 `BatchConverter-v1.0.0-GUI.exe` 与改名后的 `批量格式转换器.exe`），或手动把 `TEMP`/`TMP` 设到可写目录；仍不行则改用源码方式运行。
 
 **Q：没有装 Office / 只装了 WPS，能用吗？**
 A：Word/Excel/PPT 转换需要本机 Microsoft Office；WPS 未适配。只转图片和合并 PDF 不需要 Office。没有 Office 时也可以用 `--formats image` 只处理图片。

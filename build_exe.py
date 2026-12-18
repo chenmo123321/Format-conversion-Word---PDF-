@@ -31,11 +31,14 @@ CLI_NAME = "批量格式转换器-命令行"
 BAT_START = r"""@echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-if exist "%~dp0批量格式转换器.exe" (
+set "EXE="
+if exist "%~dp0批量格式转换器.exe" set "EXE=%~dp0批量格式转换器.exe"
+if not defined EXE if exist "%~dp0BatchConverter-v1.0.0-GUI.exe" set "EXE=%~dp0BatchConverter-v1.0.0-GUI.exe"
+if defined EXE (
     if not exist "%~dp0runtime-temp" mkdir "%~dp0runtime-temp" >nul 2>nul
     if exist "%~dp0runtime-temp" set "TEMP=%~dp0runtime-temp"
     if exist "%~dp0runtime-temp" set "TMP=%~dp0runtime-temp"
-    start "" "%~dp0批量格式转换器.exe" %*
+    start "" "%EXE%" %*
     exit /b 0
 )
 set "APP=%~dp0app.py"

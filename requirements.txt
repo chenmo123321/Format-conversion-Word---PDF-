@@ -1,0 +1,9 @@
+# 批量格式转换器 · 运行依赖（源码运行 / 启动.bat 回退方式需要）
+# 说明：
+#   * Word / Excel / PowerPoint 转换调用本机已安装的 Microsoft Office（COM），
+#     不是 Python 包，无法用 pip 安装；请确保 Office 已安装并激活。
+#   * 直接使用打包好的 批量格式转换器.exe 时，无需安装下面任何 Python 包。
+#   * 仅支持 Windows（依赖 pywin32 / winreg / os.startfile）。
+pywin32>=306
+Pillow>=10.0
+PyMuPDF>=1.24

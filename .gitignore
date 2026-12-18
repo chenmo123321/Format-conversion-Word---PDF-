@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.spec
+.pytest_cache/
+.venv/
+venv/
+
+# PyInstaller / 构建产物
+build/
+dist/
+release/
+*.log
+
+# 测试与运行产物
+test-output/
+runtime-temp/

@@ -1,0 +1,10 @@
+# 批量格式转换器 · 开发 / 测试 / 打包依赖（在 requirements.txt 之外）
+-r requirements.txt
+
+# 测试样例生成（tests/test_samples.py 用它们构造 docx / xlsx / pptx 样例）
+python-docx>=1.1
+openpyxl>=3.1
+python-pptx>=1.0
+
+# 打包单文件 exe（build_exe.py）
+pyinstaller>=6.0
